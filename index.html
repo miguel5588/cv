@@ -7,220 +7,243 @@
   <meta name="description" content="Página personal y CV de Miguel Diaz Angulo, estudiante de 10.° ciclo de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería.">
   <style>
     :root {
-      --oscuro: #10272f;
-      --texto: #1f3038;
-      --suave: #566a73;
-      --linea: #d3dde1;
-      --fondo: #f1f5f6;
-      --acento: #0f6673;
-      --ambar: #f2b63d;
+      --cielo: #d7e6f0;
+      --tinta: #14304a;
+      --suave: #4c6274;
+      --linea: #c3d2dd;
+      --naranja: #c2410c;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: #fff;
-      color: var(--texto);
-      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--tinta);
+      font-family: Bahnschrift, "Segoe UI", Arial, sans-serif;
       line-height: 1.6;
     }
-    a { color: var(--acento); }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
-    h1, h2, h3, p, ul { margin: 0; }
-    h1, h2, h3 { line-height: 1.2; }
-    .ancho { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+    a { color: var(--naranja); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+    h1, h2, h3, h4, h5, p, ul { margin: 0; }
+    h1, h2, h3, h4, h5 { line-height: 1.2; }
+    ul { padding: 0; list-style: none; }
+    .ancho { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+    .oculto { position: absolute; width: 0; height: 0; }
 
-    /* Menú */
-    .menu { position: sticky; top: 0; z-index: 2; background: var(--oscuro); }
-    .menu .ancho {
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 0.3rem 1.5rem; padding: 0.8rem 0;
+    /* Presentación con la torre */
+    .portada { background: var(--cielo); overflow: hidden; border-bottom: 10px solid var(--tinta); }
+    .menu {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; padding: 1.4rem 0;
     }
-    .menu a { color: #fff; text-decoration: none; }
-    .menu a:hover { text-decoration: underline; }
-    .menu .marca { font-weight: 600; }
-    .menu nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
-
-    /* Presentación */
-    .portada { background: var(--oscuro); color: #fff; overflow: hidden; }
-    .portada .ancho { padding: 5rem 0 2rem; }
-    .portada h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
-    .portada .cargo { margin-top: 0.8rem; font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--ambar); }
-    .portada .lugar { margin-top: 0.4rem; color: #c9d8dd; }
+    .menu a { color: var(--tinta); text-decoration: none; }
+    .menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .escena { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem; align-items: end; }
+    .texto { align-self: center; padding: 2rem 0 4rem; position: relative; z-index: 1; }
+    .texto h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); line-height: 1; }
+    .texto .cargo { margin-top: 1.4rem; font-size: 1.3rem; line-height: 1.4; }
+    .texto .lugar { margin-top: 0.4rem; color: var(--suave); }
     .botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
     .boton {
-      display: inline-block; padding: 0.7rem 1.3rem; border: 2px solid var(--ambar);
-      border-radius: 4px; background: var(--ambar); color: var(--oscuro);
-      font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+      display: inline-block; padding: 0.7rem 1.4rem;
+      border: 2px solid var(--naranja); border-radius: 99px;
+      background: var(--naranja); color: #fff;
+      font: inherit; text-decoration: none; cursor: pointer;
     }
-    .boton.borde { background: transparent; color: #fff; }
-    .ondas { display: block; width: 100%; height: 170px; }
-    .ondas path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+    .boton.borde { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+    .torre { display: block; width: 100%; height: auto; overflow: visible; }
+    .trazo { fill: none; stroke: var(--tinta); stroke-linejoin: round; }
+    .cables { fill: none; stroke: var(--tinta); stroke-width: 1.4; }
+    .balizas { fill: var(--naranja); }
 
-    /* Secciones */
-    .seccion { padding: 4rem 0; }
-    .seccion h2 { font-size: 1.9rem; margin-bottom: 1.2rem; }
-    .sobre p { max-width: 62ch; font-size: 1.15rem; }
-    .herramientas { padding-top: 0; }
-    .lista-herramientas {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0 2rem; padding: 0; list-style: none;
+    /* Sobre mí y herramientas */
+    .datos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem 5rem; padding: 5rem 0; }
+    h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .datos p { font-size: 1.15rem; max-width: 58ch; }
+    .niveles li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--linea); font-size: 1.1rem;
     }
-    .lista-herramientas li { padding: 1rem 0; border-top: 2px solid var(--acento); }
-    .lista-herramientas strong { display: block; font-size: 1.2rem; }
-    .lista-herramientas span { color: var(--suave); }
+    .niveles span { color: var(--suave); }
 
     /* CV */
-    .cvs { background: var(--fondo); }
-    .cvs-cabecera {
+    .cv { padding-bottom: 5rem; }
+    .cv-cabecera {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
     }
-    .cvs-cabecera h2 { margin: 0; }
-    .hoja { background: #fff; border: 1px solid var(--linea); padding: clamp(1.4rem, 5vw, 3.5rem); }
-    .hoja header { padding-bottom: 1.5rem; border-bottom: 3px solid var(--acento); }
-    .hoja header h3 { font-size: 2rem; }
-    .hoja header p { color: var(--suave); }
-    .columnas { display: grid; grid-template-columns: 2fr 1fr; gap: 0 3rem; }
-    .hoja h4 { margin: 1.8rem 0 0.7rem; color: var(--acento); font-size: 1.15rem; line-height: 1.2; }
-    .hoja h5 { margin: 0; font-size: 1rem; line-height: 1.4; }
-    .hoja article + article { margin-top: 1rem; }
-    .hoja ul { padding: 0; list-style: none; }
+    .cv-cabecera h2 { margin: 0; }
+    .hoja { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--linea); }
+    .lateral { background: var(--tinta); color: #fff; padding: 2.5rem 2rem; }
+    .lateral a { color: #fff; overflow-wrap: anywhere; }
+    .lateral h4 { margin: 2rem 0 0.6rem; font-size: 1.15rem; }
+    .lateral h4:first-child { margin-top: 0; }
+    .principal { padding: 2.5rem clamp(1.4rem, 4vw, 3rem); }
+    .principal h3 { font-size: 2.2rem; }
+    .principal h4 { margin: 2rem 0 0.8rem; color: var(--naranja); font-size: 1.25rem; }
+    .principal h5 { font-size: 1.05rem; line-height: 1.4; }
+    .principal article + article { margin-top: 1.1rem; }
     .fecha { color: var(--suave); }
 
-    .pie { background: var(--oscuro); color: #fff; padding: 3rem 0; }
-    .pie h2 { font-size: 1.6rem; }
-    .pie a { color: var(--ambar); overflow-wrap: anywhere; }
+    /* Contacto */
+    .pie { background: var(--cielo); padding-top: 3.5rem; border-bottom: 10px solid var(--tinta); overflow: hidden; }
+    .pie a { color: var(--tinta); font-size: clamp(1.15rem, 4vw, 1.7rem); overflow-wrap: anywhere; }
+    .linea { display: block; width: 100%; height: 130px; margin-top: 2rem; }
 
-    @media (max-width: 700px) {
-      .portada .ancho { padding-top: 3rem; }
-      .ondas { height: 110px; }
-      .seccion { padding: 3rem 0; }
-      .herramientas { padding-top: 0; }
-      .columnas { grid-template-columns: 1fr; }
+    @media (max-width: 800px) {
+      .escena, .datos, .hoja { grid-template-columns: 1fr; }
+      .texto { padding: 1.5rem 0 0; }
+      .torre { max-width: 460px; margin-inline: auto; }
+      .datos { padding: 3.5rem 0; }
+      .principal { order: -1; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     /* Al imprimir o guardar como PDF sale solo el CV */
     @media print {
-      .menu, .portada, .sobre, .herramientas, .cvs-cabecera, .pie { display: none; }
-      .seccion { padding: 0; background: #fff; }
+      .portada, .datos, .cv-cabecera, .pie { display: none; }
       .ancho { width: 100%; }
-      .hoja { border: 0; padding: 0; }
-      .columnas { grid-template-columns: 2fr 1fr; }
-      .hoja article { break-inside: avoid; }
+      .cv { padding: 0; }
+      .hoja { grid-template-columns: 200px 1fr; border: 0; }
+      .lateral { background: none; color: var(--tinta); padding: 0 1.5rem 0 0; border-right: 2px solid var(--tinta); }
+      .lateral a { color: var(--tinta); }
+      .principal { order: 0; padding: 0 0 0 1.5rem; }
+      .principal article { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <div class="menu">
+  <!-- Dibujo de la torre: se reutiliza en la portada y en el pie -->
+  <svg class="oculto" aria-hidden="true">
+    <defs>
+      <g id="torre" class="trazo">
+        <!-- Patas y cuerpo -->
+        <path stroke-width="5" d="M-75 0L-22 -300L-14 -470L0 -520L14 -470L22 -300L75 0"/>
+        <!-- Celosía -->
+        <path stroke-width="2.2" d="M-75 0L60 -85M75 0L-60 -85M-60 -85L47 -160M60 -85L-47 -160M-47 -160L35 -225M47 -160L-35 -225M-35 -225L22 -300M35 -225L-22 -300M-22 -300L20 -338M22 -300L-20 -338M-20 -338L18 -375M20 -338L-18 -375M-18 -375L17 -403M18 -375L-17 -403M-17 -403L15 -440M17 -403L-15 -440M-15 -440L14 -470M15 -440L-14 -470M-60 -85H60M-47 -160H47M-35 -225H35M-22 -300H22"/>
+        <!-- Crucetas -->
+        <path stroke-width="3.5" d="M-20 -338L-110 -310H110L20 -338ZM-17 -403L-135 -375H135L17 -403ZM-14 -470L-100 -440H100L14 -470Z"/>
+        <path stroke-width="2" d="M-65 -310V-324L-21 -310M65 -310V-324L21 -310M-77 -375V-389L-18 -375M77 -375V-389L18 -375M-57 -440V-455L-15 -440M57 -440V-455L15 -440"/>
+        <!-- Cadenas de aisladores -->
+        <path stroke-width="7" stroke-dasharray="4 2.5" d="M-110 -310V-280M110 -310V-280M-135 -375V-345M135 -375V-345M-100 -440V-410M100 -440V-410"/>
+      </g>
+      <g id="vano" class="cables">
+        <path d="M150 16Q300 46 450 16M172 40Q300 68 428 40M180 54Q300 84 420 54M174 68Q300 96 426 68"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="portada" id="inicio">
     <div class="ancho">
-      <a class="marca" href="#inicio">Miguel Diaz Angulo</a>
-      <nav aria-label="Principal">
+      <nav class="menu" aria-label="Principal">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#herramientas">Herramientas</a>
         <a href="#cv">CV</a>
         <a href="#contacto">Contacto</a>
       </nav>
+      <div class="escena">
+        <div class="texto">
+          <h1>Miguel Diaz Angulo</h1>
+          <p class="cargo">Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
+          <p class="lugar">Universidad Nacional de Ingeniería · Lima, Perú</p>
+          <div class="botones">
+            <a class="boton" href="#cv">Ver mi CV</a>
+            <a class="boton borde" href="mailto:miguel.diaz.a@uni.pe">Escríbeme</a>
+          </div>
+        </div>
+
+        <svg class="torre" viewBox="0 0 700 600" role="img" aria-label="Torre de transmisión eléctrica con sus conductores">
+          <!-- Conductores hacia la torre lejana -->
+          <path class="cables" d="M470 80Q270 350 80 423M370 190Q205 420 46 461M335 255Q185 455 34 483M360 320Q200 500 43 505M570 190Q340 420 114 461M605 255Q360 460 126 483M580 320Q340 500 117 505"/>
+          <!-- Conductores hacia el borde derecho -->
+          <path class="cables" d="M470 80Q700 130 1100 0M370 190Q700 290 1100 140M335 255Q680 370 1100 240M360 320Q700 440 1100 340M570 190Q760 250 1100 100M605 255Q780 330 1100 200M580 320Q760 400 1100 300"/>
+          <use href="#torre" transform="translate(80 600) scale(.34)"/>
+          <use href="#torre" transform="translate(470 600)"/>
+          <!-- Balizas en el cable de guarda -->
+          <g class="balizas">
+            <circle cx="176" cy="374" r="4.5"/>
+            <circle cx="272" cy="301" r="6"/>
+            <circle cx="371" cy="203" r="8"/>
+            <circle cx="569" cy="93" r="9"/>
+            <circle cx="681" cy="91" r="10"/>
+          </g>
+        </svg>
+      </div>
     </div>
-  </div>
+  </header>
 
   <main>
-    <section class="portada" id="inicio">
-      <div class="ancho">
-        <h1>Miguel Diaz Angulo</h1>
-        <p class="cargo">Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
-        <p class="lugar">Universidad Nacional de Ingeniería · Lima, Perú</p>
-        <div class="botones">
-          <a class="boton" href="#cv">Ver mi CV</a>
-          <a class="boton borde" href="mailto:miguel.diaz.a@uni.pe">Escríbeme</a>
-        </div>
-      </div>
-      <!-- Tres ondas desfasadas 120°, como un sistema trifásico -->
-      <svg class="ondas" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
-        <path stroke="#f2b63d"></path>
-        <path stroke="#4fb3bf"></path>
-        <path stroke="#e8eff1"></path>
-      </svg>
-    </section>
-
-    <section class="seccion sobre" id="sobre-mi">
-      <div class="ancho">
+    <div class="ancho datos">
+      <section id="sobre-mi">
         <h2>Sobre mí</h2>
         <p>Soy una persona honesta y colaborativa, y me esfuerzo constantemente. Actualmente trabajo en Luz del Sur, en el Departamento de Media Tensión. También tengo experiencia en procedimientos de maniobras del COES, diseño de tableros de alta y muy alta tensión y mantenimiento de transformadores.</p>
-      </div>
-    </section>
+      </section>
 
-    <section class="seccion herramientas" id="herramientas">
-      <div class="ancho">
+      <section id="herramientas">
         <h2>Herramientas</h2>
-        <ul class="lista-herramientas">
-          <li><strong>DIgSILENT</strong><span>Avanzado</span></li>
-          <li><strong>ATPDraw</strong><span>Avanzado</span></li>
-          <li><strong>Python</strong><span>Intermedio</span></li>
-          <li><strong>Excel</strong><span>Intermedio</span></li>
+        <ul class="niveles">
+          <li>DIgSILENT <span>Avanzado</span></li>
+          <li>ATPDraw <span>Avanzado</span></li>
+          <li>Python <span>Intermedio</span></li>
+          <li>Excel <span>Intermedio</span></li>
         </ul>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="seccion cvs" id="cv">
-      <div class="ancho">
-        <div class="cvs-cabecera">
-          <h2>CV</h2>
-          <button class="boton" type="button" onclick="window.print()">Guardar como PDF</button>
+    <section class="ancho cv" id="cv">
+      <div class="cv-cabecera">
+        <h2>CV</h2>
+        <button class="boton" type="button" onclick="window.print()">Guardar como PDF</button>
+      </div>
+
+      <div class="hoja">
+        <div class="lateral">
+          <h4>Contacto</h4>
+          <p>Lima, Perú</p>
+          <p><a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
+
+          <h4>Habilidades</h4>
+          <ul>
+            <li>DIgSILENT: avanzado</li>
+            <li>ATPDraw: avanzado</li>
+            <li>Python: intermedio</li>
+            <li>Excel: intermedio</li>
+          </ul>
+
+          <h4>Idiomas</h4>
+          <ul>
+            <li>Inglés: básico</li>
+          </ul>
         </div>
 
-        <div class="hoja">
-          <header>
-            <h3>Miguel Diaz Angulo</h3>
-            <p>Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
-            <p>Lima, Perú · <a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
-          </header>
+        <div class="principal">
+          <h3>Miguel Diaz Angulo</h3>
+          <p>Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
 
-          <div class="columnas">
-            <div>
-              <h4>Perfil</h4>
-              <p>Estudiante de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería. Persona honesta, colaborativa y en constante esfuerzo.</p>
+          <h4>Perfil</h4>
+          <p>Estudiante de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería. Persona honesta, colaborativa y en constante esfuerzo.</p>
 
-              <h4>Experiencia</h4>
-              <article>
-                <h5>Departamento de Media Tensión · Luz del Sur</h5>
-                <p class="fecha">Actualidad</p>
-              </article>
-              <article>
-                <h5>Elaboración de procedimientos de maniobras del COES</h5>
-                <p class="fecha">4 meses</p>
-              </article>
-              <article>
-                <h5>Diseño de tableros de alta y muy alta tensión · Enercon</h5>
-                <p class="fecha">6 meses</p>
-              </article>
-              <article>
-                <h5>Mantenimiento de transformadores</h5>
-                <p class="fecha">3 meses</p>
-              </article>
-            </div>
+          <h4>Experiencia</h4>
+          <article>
+            <h5>Departamento de Media Tensión · Luz del Sur</h5>
+            <p class="fecha">Actualidad</p>
+          </article>
+          <article>
+            <h5>Elaboración de procedimientos de maniobras del COES</h5>
+            <p class="fecha">4 meses</p>
+          </article>
+          <article>
+            <h5>Diseño de tableros de alta y muy alta tensión · Enercon</h5>
+            <p class="fecha">6 meses</p>
+          </article>
+          <article>
+            <h5>Mantenimiento de transformadores</h5>
+            <p class="fecha">3 meses</p>
+          </article>
 
-            <div>
-              <h4>Educación</h4>
-              <h5>Ingeniería Eléctrica</h5>
-              <p>Universidad Nacional de Ingeniería</p>
-              <p class="fecha">10.° ciclo</p>
-
-              <h4>Habilidades</h4>
-              <ul>
-                <li>DIgSILENT: avanzado</li>
-                <li>ATPDraw: avanzado</li>
-                <li>Python: intermedio</li>
-                <li>Excel: intermedio</li>
-              </ul>
-
-              <h4>Idiomas</h4>
-              <ul>
-                <li>Inglés: básico</li>
-              </ul>
-            </div>
-          </div>
+          <h4>Educación</h4>
+          <h5>Ingeniería Eléctrica · Universidad Nacional de Ingeniería</h5>
+          <p class="fecha">10.° ciclo</p>
         </div>
       </div>
     </section>
@@ -231,18 +254,18 @@
       <h2>Contacto</h2>
       <p><a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
     </div>
+    <!-- Línea de transmisión que cruza el pie de página -->
+    <svg class="linea" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <use href="#vano" x="-300"/>
+      <use href="#vano"/>
+      <use href="#vano" x="300"/>
+      <use href="#vano" x="600"/>
+      <use href="#vano" x="900"/>
+      <use href="#torre" transform="translate(150 130) scale(.22)"/>
+      <use href="#torre" transform="translate(450 130) scale(.22)"/>
+      <use href="#torre" transform="translate(750 130) scale(.22)"/>
+      <use href="#torre" transform="translate(1050 130) scale(.22)"/>
+    </svg>
   </footer>
-
-  <script>
-    // Dibuja las tres ondas de la portada
-    document.querySelectorAll(".ondas path").forEach(function (onda, fase) {
-      var puntos = [];
-      for (var x = 0; x <= 1200; x += 6) {
-        var angulo = (x / 400) * 2 * Math.PI - fase * (2 * Math.PI / 3);
-        puntos.push(x + "," + (85 - 60 * Math.sin(angulo)).toFixed(1));
-      }
-      onda.setAttribute("d", "M" + puntos.join("L"));
-    });
-  </script>
 </body>
 </html>
