@@ -39,8 +39,9 @@
     .menu a { color: var(--tinta); text-decoration: none; }
     .menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
     .escena { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem; align-items: end; }
-    .texto { align-self: center; padding: 2rem 0 4rem; position: relative; z-index: 1; }
-    .texto h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); line-height: 1; }
+    .texto { align-self: stretch; display: flex; flex-direction: column; padding-top: 1rem; position: relative; z-index: 1; }
+    .central { display: block; width: 100%; height: auto; margin-top: auto; padding-top: 2.5rem; overflow: visible; }
+    .texto h1 { font-size: clamp(2.8rem, 5.5vw, 4.2rem); line-height: 1; }
     .texto .cargo { margin-top: 1.4rem; font-size: 1.3rem; line-height: 1.4; }
     .texto .lugar { margin-top: 0.4rem; color: var(--suave); }
     .botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
@@ -92,7 +93,7 @@
 
     @media (max-width: 800px) {
       .escena, .datos, .hoja { grid-template-columns: 1fr; }
-      .texto { padding: 1.5rem 0 0; }
+      .enlace { display: none; }
       .torre { max-width: 460px; margin-inline: auto; }
       .datos { padding: 3.5rem 0; }
       .principal { order: -1; }
@@ -150,9 +151,36 @@
             <a class="boton" href="#cv">Ver mi CV</a>
             <a class="boton borde" href="mailto:miguel.diaz.a@uni.pe">Escríbeme</a>
           </div>
+
+          <!-- Central hidráulica: embalse, presa, tubería forzada, casa de máquinas y pórtico -->
+          <svg class="central" viewBox="0 0 600 230" role="img" aria-label="Central hidráulica con embalse, presa y casa de máquinas">
+            <!-- Cerros y embalse (siguen hasta el borde izquierdo) -->
+            <path fill="#b3cad8" d="M-1500 72V30L-900 14L-600 45L-330 12L-150 46L-20 14L80 48L145 72Z"/>
+            <rect x="-1500" y="70" width="1645" height="160" fill="#3d87ad"/>
+            <path fill="none" stroke="#d7e6f0" stroke-width="2" stroke-linecap="round" d="M20 90H70M88 90H108M-60 112H-10M40 134H90M-20 160H24M60 186H100"/>
+            <!-- Presa -->
+            <path fill="#93a8b6" stroke="#14304a" stroke-width="3" stroke-linejoin="round" d="M140 56H168V80L252 230H140Z"/>
+            <!-- Tubería forzada -->
+            <path fill="none" stroke="#14304a" stroke-width="16" stroke-linejoin="round" d="M140 128L210 150L318 204"/>
+            <path fill="none" stroke="#3d87ad" stroke-width="10" stroke-linejoin="round" d="M138 127.400L210 150L318 204"/>
+            <!-- Casa de máquinas -->
+            <rect x="290" y="150" width="130" height="80" fill="#fff" stroke="#14304a" stroke-width="3"/>
+            <path fill="#c2410c" stroke="#14304a" stroke-width="3" stroke-linejoin="round" d="M280 150L355 126L430 150Z"/>
+            <path fill="#14304a" d="M306 160H326V174H306ZM345 160H365V174H345ZM384 160H404V174H384ZM376 190H404V230H376Z"/>
+            <!-- Turbina -->
+            <circle cx="328" cy="204" r="17" fill="#3d87ad" stroke="#14304a" stroke-width="3"/>
+            <path stroke="#fff" stroke-width="2.5" stroke-linecap="round" d="M328 193V215M318.500 198.500L337.500 209.500M318.500 209.500L337.500 198.500"/>
+            <!-- Salida de la central hacia el pórtico -->
+            <path class="cables" d="M424 150Q475 182 530 162M424 150Q490 190 552 162"/>
+            <path class="trazo" stroke-width="4" d="M530 230V160M575 230V160M520 160H585"/>
+            <path class="trazo" stroke-width="1.6" d="M530 230L575 195L530 160M575 230L530 195L575 160"/>
+            <rect x="-1500" y="226" width="2100" height="5" fill="#14304a"/>
+          </svg>
         </div>
 
         <svg class="torre" viewBox="0 0 700 600" role="img" aria-label="Torre de transmisión eléctrica con sus conductores">
+          <!-- Conductores desde el pórtico de la central hidráulica -->
+          <path class="cables enlace" d="M46 461Q0 510 -60 529M34 483Q-10 517 -60 529M43 505Q0 526 -60 529"/>
           <!-- Conductores hacia la torre lejana -->
           <path class="cables" d="M470 80Q270 350 80 423M370 190Q205 420 46 461M335 255Q185 455 34 483M360 320Q200 500 43 505M570 190Q340 420 114 461M605 255Q360 460 126 483M580 320Q340 500 117 505"/>
           <!-- Conductores hacia el borde derecho -->
