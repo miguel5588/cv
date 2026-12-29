@@ -4,101 +4,241 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Miguel Angel | Ingeniería Eléctrica</title>
+  <meta name="description" content="Página personal y CV de Miguel Angel, estudiante de 10.° ciclo de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería.">
   <style>
+    :root {
+      --oscuro: #10272f;
+      --texto: #1f3038;
+      --suave: #566a73;
+      --linea: #d3dde1;
+      --fondo: #f1f5f6;
+      --acento: #0f6673;
+      --ambar: #f2b63d;
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
     body {
       margin: 0;
-      padding: 2rem 1rem;
-      background: #eef1f4;
-      color: #22303c;
+      background: #fff;
+      color: var(--texto);
       font-family: "Segoe UI", Arial, sans-serif;
       line-height: 1.6;
     }
-    main {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 3rem;
-      background: #fff;
-      border-top: 6px solid #1f5f7a;
+    a { color: var(--acento); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3 { line-height: 1.2; }
+    .ancho { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* Menú */
+    .menu { position: sticky; top: 0; z-index: 2; background: var(--oscuro); }
+    .menu .ancho {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.3rem 1.5rem; padding: 0.8rem 0;
     }
-    h1 { margin: 0; font-size: 2.3rem; line-height: 1.2; }
-    h2 {
-      margin: 2.2rem 0 0.8rem;
-      padding-bottom: 0.3rem;
-      border-bottom: 1px solid #cfd8df;
-      color: #1f5f7a;
-      font-size: 1.2rem;
+    .menu a { color: #fff; text-decoration: none; }
+    .menu a:hover { text-decoration: underline; }
+    .menu .marca { font-weight: 600; }
+    .menu nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+
+    /* Presentación */
+    .portada { background: var(--oscuro); color: #fff; overflow: hidden; }
+    .portada .ancho { padding: 5rem 0 2rem; }
+    .portada h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+    .portada .cargo { margin-top: 0.8rem; font-size: clamp(1.15rem, 3vw, 1.5rem); color: var(--ambar); }
+    .portada .lugar { margin-top: 0.4rem; color: #c9d8dd; }
+    .botones { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+    .boton {
+      display: inline-block; padding: 0.7rem 1.3rem; border: 2px solid var(--ambar);
+      border-radius: 4px; background: var(--ambar); color: var(--oscuro);
+      font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
     }
-    h3 { margin: 1.2rem 0 0; font-size: 1.05rem; }
-    p { margin: 0.3rem 0; }
-    ul { margin: 0.4rem 0; padding-left: 1.2rem; }
-    a { color: #1f5f7a; }
-    .cargo { font-size: 1.2rem; color: #526371; }
-    .fecha { color: #526371; font-size: 0.95rem; }
-    @media (max-width: 600px) {
-      main { padding: 1.5rem; }
-      h1 { font-size: 1.8rem; }
+    .boton.borde { background: transparent; color: #fff; }
+    .ondas { display: block; width: 100%; height: 170px; }
+    .ondas path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+
+    /* Secciones */
+    .seccion { padding: 4rem 0; }
+    .seccion h2 { font-size: 1.9rem; margin-bottom: 1.2rem; }
+    .sobre p { max-width: 62ch; font-size: 1.15rem; }
+    .herramientas { padding-top: 0; }
+    .lista-herramientas {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0 2rem; padding: 0; list-style: none;
     }
+    .lista-herramientas li { padding: 1rem 0; border-top: 2px solid var(--acento); }
+    .lista-herramientas strong { display: block; font-size: 1.2rem; }
+    .lista-herramientas span { color: var(--suave); }
+
+    /* CV */
+    .cvs { background: var(--fondo); }
+    .cvs-cabecera {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .cvs-cabecera h2 { margin: 0; }
+    .hoja { background: #fff; border: 1px solid var(--linea); padding: clamp(1.4rem, 5vw, 3.5rem); }
+    .hoja header { padding-bottom: 1.5rem; border-bottom: 3px solid var(--acento); }
+    .hoja header h3 { font-size: 2rem; }
+    .hoja header p { color: var(--suave); }
+    .columnas { display: grid; grid-template-columns: 2fr 1fr; gap: 0 3rem; }
+    .hoja h4 { margin: 1.8rem 0 0.7rem; color: var(--acento); font-size: 1.15rem; line-height: 1.2; }
+    .hoja h5 { margin: 0; font-size: 1rem; line-height: 1.4; }
+    .hoja article + article { margin-top: 1rem; }
+    .hoja ul { padding: 0; list-style: none; }
+    .fecha { color: var(--suave); }
+
+    .pie { background: var(--oscuro); color: #fff; padding: 3rem 0; }
+    .pie h2 { font-size: 1.6rem; }
+    .pie a { color: var(--ambar); overflow-wrap: anywhere; }
+
+    @media (max-width: 700px) {
+      .portada .ancho { padding-top: 3rem; }
+      .ondas { height: 110px; }
+      .seccion { padding: 3rem 0; }
+      .herramientas { padding-top: 0; }
+      .columnas { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Al imprimir o guardar como PDF sale solo el CV */
     @media print {
-      body { padding: 0; background: #fff; }
-      main { max-width: none; padding: 0; border: 0; }
-      h2, h3 { break-after: avoid; }
+      .menu, .portada, .sobre, .herramientas, .cvs-cabecera, .pie { display: none; }
+      .seccion { padding: 0; background: #fff; }
+      .ancho { width: 100%; }
+      .hoja { border: 0; padding: 0; }
+      .columnas { grid-template-columns: 2fr 1fr; }
+      .hoja article { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
+  <div class="menu">
+    <div class="ancho">
+      <a class="marca" href="#inicio">Miguel Angel</a>
+      <nav aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#cv">CV</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+
   <main>
-    <header>
-      <h1>Miguel Angel</h1>
-      <p class="cargo">Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
-      <p>Lima, Perú · <a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
-    </header>
-
-    <section>
-      <h2>Perfil</h2>
-      <p>Estudiante de 10.° ciclo de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería. Soy una persona honesta y colaborativa, y me esfuerzo constantemente.</p>
+    <section class="portada" id="inicio">
+      <div class="ancho">
+        <h1>Miguel Angel</h1>
+        <p class="cargo">Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
+        <p class="lugar">Universidad Nacional de Ingeniería · Lima, Perú</p>
+        <div class="botones">
+          <a class="boton" href="#cv">Ver mi CV</a>
+          <a class="boton borde" href="mailto:miguel.diaz.a@uni.pe">Escríbeme</a>
+        </div>
+      </div>
+      <!-- Tres ondas desfasadas 120°, como un sistema trifásico -->
+      <svg class="ondas" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+        <path stroke="#f2b63d"></path>
+        <path stroke="#4fb3bf"></path>
+        <path stroke="#e8eff1"></path>
+      </svg>
     </section>
 
-    <section>
-      <h2>Experiencia</h2>
-      <article>
-        <h3>Elaboración de procedimientos de maniobras del COES</h3>
-        <p class="fecha">4 meses</p>
-      </article>
-      <article>
-        <h3>Diseño de tableros de alta tensión</h3>
-        <p class="fecha">6 meses</p>
-      </article>
-      <article>
-        <h3>Mantenimiento de transformadores</h3>
-        <p class="fecha">3 meses</p>
-      </article>
+    <section class="seccion sobre" id="sobre-mi">
+      <div class="ancho">
+        <h2>Sobre mí</h2>
+        <p>Soy una persona honesta y colaborativa, y me esfuerzo constantemente. Tengo experiencia en procedimientos de maniobras del COES, diseño de tableros de alta tensión y mantenimiento de transformadores.</p>
+      </div>
     </section>
 
-    <section>
-      <h2>Educación</h2>
-      <article>
-        <h3>Ingeniería Eléctrica · Universidad Nacional de Ingeniería</h3>
-        <p class="fecha">10.° ciclo</p>
-      </article>
+    <section class="seccion herramientas" id="herramientas">
+      <div class="ancho">
+        <h2>Herramientas</h2>
+        <ul class="lista-herramientas">
+          <li><strong>DIgSILENT</strong><span>Avanzado</span></li>
+          <li><strong>ATPDraw</strong><span>Avanzado</span></li>
+          <li><strong>Python</strong><span>Intermedio</span></li>
+          <li><strong>Excel</strong><span>Intermedio</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section>
-      <h2>Habilidades</h2>
-      <ul>
-        <li>DIgSILENT: avanzado</li>
-        <li>ATPDraw: avanzado</li>
-        <li>Python: intermedio</li>
-        <li>Excel: intermedio</li>
-      </ul>
-    </section>
+    <section class="seccion cvs" id="cv">
+      <div class="ancho">
+        <div class="cvs-cabecera">
+          <h2>CV</h2>
+          <button class="boton" type="button" onclick="window.print()">Guardar como PDF</button>
+        </div>
 
-    <section>
-      <h2>Idiomas</h2>
-      <ul>
-        <li>Inglés: básico</li>
-      </ul>
+        <div class="hoja">
+          <header>
+            <h3>Miguel Angel</h3>
+            <p>Estudiante de 10.° ciclo de Ingeniería Eléctrica</p>
+            <p>Lima, Perú · <a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
+          </header>
+
+          <div class="columnas">
+            <div>
+              <h4>Perfil</h4>
+              <p>Estudiante de Ingeniería Eléctrica en la Universidad Nacional de Ingeniería. Persona honesta, colaborativa y en constante esfuerzo.</p>
+
+              <h4>Experiencia</h4>
+              <article>
+                <h5>Elaboración de procedimientos de maniobras del COES</h5>
+                <p class="fecha">4 meses</p>
+              </article>
+              <article>
+                <h5>Diseño de tableros de alta tensión</h5>
+                <p class="fecha">6 meses</p>
+              </article>
+              <article>
+                <h5>Mantenimiento de transformadores</h5>
+                <p class="fecha">3 meses</p>
+              </article>
+            </div>
+
+            <div>
+              <h4>Educación</h4>
+              <h5>Ingeniería Eléctrica</h5>
+              <p>Universidad Nacional de Ingeniería</p>
+              <p class="fecha">10.° ciclo</p>
+
+              <h4>Habilidades</h4>
+              <ul>
+                <li>DIgSILENT: avanzado</li>
+                <li>ATPDraw: avanzado</li>
+                <li>Python: intermedio</li>
+                <li>Excel: intermedio</li>
+              </ul>
+
+              <h4>Idiomas</h4>
+              <ul>
+                <li>Inglés: básico</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="pie" id="contacto">
+    <div class="ancho">
+      <h2>Contacto</h2>
+      <p><a href="mailto:miguel.diaz.a@uni.pe">miguel.diaz.a@uni.pe</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Dibuja las tres ondas de la portada
+    document.querySelectorAll(".ondas path").forEach(function (onda, fase) {
+      var puntos = [];
+      for (var x = 0; x <= 1200; x += 6) {
+        var angulo = (x / 400) * 2 * Math.PI - fase * (2 * Math.PI / 3);
+        puntos.push(x + "," + (85 - 60 * Math.sin(angulo)).toFixed(1));
+      }
+      onda.setAttribute("d", "M" + puntos.join("L"));
+    });
+  </script>
 </body>
 </html>
