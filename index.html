@@ -58,9 +58,10 @@
     .balizas { fill: var(--naranja); }
 
     /* Sobre mí */
-    .datos { padding: 5rem 0; }
+    .datos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem 5rem; align-items: center; padding: 5rem 0; }
     h2 { font-size: 2rem; margin-bottom: 1rem; }
     .datos p { font-size: 1.15rem; max-width: 58ch; }
+    .ilustracion { display: block; width: 100%; height: auto; }
 
     /* CV */
     .cv { padding-bottom: 5rem; }
@@ -69,6 +70,7 @@
       justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
     }
     .cv-cabecera h2 { margin: 0; }
+    .esquema { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; }
     .hoja { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--linea); }
     .lateral { background: var(--tinta); color: #fff; padding: 2.5rem 2rem; }
     .lateral a { color: #fff; overflow-wrap: anywhere; }
